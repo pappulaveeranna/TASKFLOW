@@ -1,0 +1,19 @@
+TaskFlow database migrations
+
+Run these commands from the backend directory:
+
+    alembic revision --autogenerate -m "Describe the schema change"
+    alembic upgrade head
+    alembic history
+    alembic current
+
+Review every generated migration before applying it.
+
+The initial migration creates users, projects, project_members, and tasks.
+For an existing database whose schema already matches this baseline, use
+`alembic stamp head` to record the baseline without running the initial
+create-table migration or changing application data. Verify the schema first.
+
+Downgrading the initial migration drops these tables and their data. Back up
+the database and use downgrades only when intentionally reverting a disposable
+or otherwise recoverable database.
